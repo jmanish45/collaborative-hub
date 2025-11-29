@@ -1,0 +1,194 @@
+/* Base Reset */
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+
+body {
+    background: #2c3e50;
+    color: white;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Utility Class */
+.hidden { display: none !important; }
+
+/* Login Screen */
+#login-screen {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+}
+
+.login-card {
+    background: rgba(0, 0, 0, 0.8);
+    padding: 2rem;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+.login-card input {
+    display: block;
+    width: 100%;
+    margin: 10px 0;
+    padding: 10px;
+    border-radius: 5px;
+    border: none;
+}
+
+#join-btn {
+    background: #4ca1af;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    width: 100%;
+}
+
+/* Hub Screen Layout */
+#hub-screen {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+header {
+    background: #1e2a36;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #4ca1af;
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Split screen 50/50 */
+    flex: 1;
+    overflow: hidden;
+}
+
+/* Game Section (Left) */
+.game-section {
+    background: #5e477a; /* Your original game color */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-right: 2px solid #1e2a36;
+}
+
+.game-board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.box {
+    width: 100px;
+    height: 100px;
+    background: #e6c497;
+    border: 3px solid #ff0303;
+    border-radius: 10px;
+    font-size: 3rem;
+    color: #f00707;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.box:disabled { cursor: not-allowed; opacity: 0.8; }
+
+#reset-btn {
+    padding: 10px 20px;
+    background: black;
+    color: white;
+    border: 1px solid white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Chat Section (Right) */
+.chat-section {
+    background: #f1f1f1;
+    color: black;
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-section h3 {
+    background: #4ca1af;
+    color: white;
+    padding: 15px;
+    text-align: center;
+}
+
+#message-container {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.message {
+    padding: 10px;
+    border-radius: 10px;
+    max-width: 80%;
+    word-wrap: break-word;
+}
+
+.message.right {
+    background: #dcf8c6;
+    align-self: flex-end;
+    border-bottom-right-radius: 0;
+}
+
+.message.left {
+    background: #fff;
+    align-self: flex-start;
+    border: 1px solid #ddd;
+    border-bottom-left-radius: 0;
+}
+
+.message.system {
+    align-self: center;
+    background: #eee;
+    font-size: 0.8rem;
+    color: #555;
+}
+
+#send-container {
+    padding: 10px;
+    background: #ddd;
+    display: flex;
+}
+
+#message-input {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+}
+
+#send-container button {
+    margin-left: 10px;
+    padding: 10px 20px;
+    background: #4ca1af;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .content-grid { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
+    .box { width: 70px; height: 70px; }
+}
